@@ -124,7 +124,7 @@
     for (let i = 0; i < N; i++) {
       const a = A[i], b = B[i], x = a.x + (b.x - a.x) * e, y = a.y + (b.y - a.y) * e, z = a.z + (b.z - a.z) * e, ry = a.ry + (b.ry - a.ry) * e;
       const zw = z + cam, el = wcards[i];
-      const o = clamp(0, 1, (zw + 5600) / 2200) * clamp(0, 1, (450 - zw) / 500) * (1 - intro.t);
+      const o = clamp(0, 1, (zw + 5600) / 2200) * (1 - intro.t) * (zw > 1250 ? 0 : 1);
       el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg)`;
       el.style.opacity = o.toFixed(3); el.style.visibility = o < .01 ? 'hidden' : 'visible';
       const d = Math.abs(zw + 800); if (o > .05 && d < bestD) { bestD = d; best = i; }
@@ -187,13 +187,23 @@
     // portrait depth: image drifts inside its frame, chips float at different speeds
     gsap.fromTo('#pixel img', { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '#pixel', start: 'top bottom', end: 'bottom top', scrub: true } });
     [['.chip--a', -40], ['.chip--b', 70], ['.chip--c', -90]].forEach(([c, d]) => gsap.fromTo(c, { y: -d / 2 }, { y: d / 2, ease: 'none', scrollTrigger: { trigger: '#pixel', start: 'top bottom', end: 'bottom top', scrub: true } }));
-    gsap.fromTo('.contact__photo', { clipPath: 'inset(0% 18% 0% 18% round 24px)' }, { clipPath: 'inset(0% 0% 0% 0% round 8px)', ease: 'none', scrollTrigger: { trigger: '.contact__photo', start: 'top 95%', end: 'top 35%', scrub: .6 } });
-    gsap.fromTo('.contact__photo img', { yPercent: -10 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.contact__photo', start: 'top bottom', end: 'bottom top', scrub: true } });
-
-    // simple reveals, batched
-    const sel = '.about__text > *, .focus li, .stats > div, .contact > *';
-    gsap.set(sel, { opacity: 0, y: 32 });
-    ScrollTrigger.batch(sel, { start: 'top 99%', once: true, onEnter: b => gsap.to(b, { opacity: 1, y: 0, duration: .8, stagger: .07, ease: 'power3.out', overwrite: true }) });
+    // one shared 3D language for everything below the corridor
+    const P3 = { transformPerspective: 1100, transformOrigin: '50% 100%' };
+    // text blocks swing up out of depth, once
+    const txt = '.about__text > *, .stats dt, .contact > :not(h2), .contact__foot';
+    gsap.set(txt, { opacity: 0, y: 50, z: -180, rotateX: 16, ...P3 });
+    ScrollTrigger.batch(txt, { start: 'top 98%', once: true, onEnter: b => gsap.to(b, { opacity: 1, y: 0, z: 0, rotateX: 0, duration: 1.3, stagger: .09, ease: 'expo.out', overwrite: true }) });
+    // headline lines fly in from the sides like the project cards
+    $$('.contact h2, .stats dd').forEach((el, i) => gsap.fromTo(el, { opacity: 0, x: i % 2 ? 140 : -140, z: -700, rotateY: i % 2 ? -26 : 26, ...P3, transformOrigin: '50% 50%' },
+      { opacity: 1, x: 0, z: 0, rotateY: 0, ease: 'none', scrollTrigger: { trigger: el, start: 'top 105%', end: 'top 62%', scrub: .7 } }));
+    // focus rows: fly in from depth on alternating sides, then keep going toward the camera and out past the screen edge (no fade)
+    $$('.focus li').forEach((li, i) => {
+      const d = i % 2 ? 1 : -1;
+      gsap.timeline({ scrollTrigger: { trigger: li, start: 'top bottom', end: 'bottom top', scrub: .7 } })
+        .fromTo(li, { opacity: 0, x: d * 220, z: -900, rotateY: -d * 24, ...P3, transformOrigin: '50% 50%' }, { opacity: 1, x: 0, z: 0, rotateY: 0, ease: 'power2.out', duration: .4 })
+        .to(li, { duration: .3 }, '>')
+        .to(li, { x: d * 80, z: 520, rotateY: d * 10, ease: 'power2.in', duration: .3 });
+    });
   }
 
   /* ---------- loader: photo arch -> fly through -> hero ---------- */
