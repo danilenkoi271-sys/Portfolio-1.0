@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daniel Danilenko — Aerospace Engineering Portfolio</title>
+<meta name="description" content="Portfolio of Daniel Danilenko, a junior aerospace engineering student seeking internships — cubesat structures and load testing, aerodynamics, hybrid propulsion, flight modelling and orbital analysis.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Daniel Danilenko — Aerospace Engineering Portfolio">
+<meta property="og:description" content="Junior aerospace engineering student seeking internships. Structures and test engineering, aerodynamics, hybrid propulsion and orbital analysis.">
+<meta property="og:image" content="assets/portrait.jpeg">
+<meta name="theme-color" content="#07080c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Preloader -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__top"><span>D.D — AERO</span><span>T-MINUS</span></div>
+  <div class="loader__count"><span id="loaderNum">000</span><i>%</i></div>
+  <div class="loader__bar"><b id="loaderBar"></b></div>
+</div>
+
+<!-- Cursor -->
+<div class="cursor" id="cursor"><span id="cursorLabel"></span></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- Scroll progress + altitude -->
+<div class="progress"><b id="progressBar"></b></div>
+<div class="altimeter" aria-hidden="true"><span>ALT</span><b id="altNum">0000</b><span>m</span></div>
+
+<header class="nav" id="nav">
+  <a href="#top" class="nav__logo" data-cursor="hover">D<span>/</span>D</a>
+  <nav class="nav__links">
+    <a href="#about" data-cursor="hover"><i>01</i>About</a>
+    <a href="#projects" data-cursor="hover"><i>02</i>Projects</a>
+    <a href="#contact" data-cursor="hover"><i>03</i>Contact</a>
+  </nav>
+  <a class="nav__cta" href="assets/Resume3.pdf" target="_blank" rel="noreferrer" data-cursor="hover">Résumé ↗</a>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="hero__glow"></div>
+  <div class="hero__inner">
+    <p class="hero__meta mono"><span class="dot"></span> Aerospace engineering student · Boulder, CO</p>
+    <h1 class="hero__title" aria-label="Daniel Danilenko">
+      <span class="line"><span class="split">DANIEL</span></span>
+      <span class="line"><span class="split outline">DANILENKO</span></span>
+    </h1>
+    <p class="hero__sub">Engineering the future of flight.<br>
+      <em>Junior seeking an aerospace engineering internship — hands-on work spanning spacecraft structures and load testing, aerodynamics, hybrid propulsion and orbital analysis.</em></p>
+    <div class="hero__btns">
+      <a class="btn btn--solid magnetic" href="#projects" data-cursor="hover"><span>View projects</span></a>
+      <a class="btn magnetic" href="#contact" data-cursor="hover"><span>Get in touch</span></a>
+    </div>
+  </div>
+  <div class="hero__scroll mono"><span>Scroll to launch</span><i></i></div>
+  <div class="hero__tag mono">Seeking an aerospace engineering internship</div>
+</section>
+
+<!-- MARQUEE -->
+<section class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>Structures &amp; Test</span><b>✦</b><span>Aerodynamics</span><b>✦</b><span>Hybrid Propulsion</span><b>✦</b><span>Orbital Analysis</span><b>✦</b><span>MATLAB</span><b>✦</b><span>L1 Certified</span><b>✦</b>
+    <span>Structures &amp; Test</span><b>✦</b><span>Aerodynamics</span><b>✦</b><span>Hybrid Propulsion</span><b>✦</b><span>Orbital Analysis</span><b>✦</b><span>MATLAB</span><b>✦</b><span>L1 Certified</span><b>✦</b>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="sec-head"><span class="mono">01</span><i></i><span class="mono">About</span></div>
+
+  <div class="statement" id="statement">
+    <p>I'm a junior aerospace engineering student, and I'm drawn to the part of the work where analysis meets hardware: designing something, then building it, instrumenting it and finding out what it actually does.</p>
+  </div>
+
+  <div class="about__grid">
+    <figure class="portrait" id="portrait">
+      <div class="portrait__img"><img src="assets/portrait.jpeg" alt="Daniel Danilenko" loading="lazy"></div>
+      <figcaption class="mono"><span>Status</span>Seeking an aerospace engineering internship</figcaption>
+    </figure>
+    <div class="about__text">
+      <h2 class="reveal-title">About me</h2>
+      <p class="fade-up">That has taken me from a cubesat ground support static load test and a hybrid rocket engine that produced 75 N of thrust, to an orbital analysis of GRACE-FO and a flight-model correction that landed within 15% of measured altitude.</p>
+      <p class="fade-up">My interests sit in spacecraft structures and test engineering, aerodynamic performance prediction, propulsion, and orbital mechanics. Most of my modelling happens in MATLAB, and I hold an L1 high-power rocketry certification.</p>
+    </div>
+  </div>
+
+  <div class="focus">
+    <article class="focus__card tilt" data-cursor="hover"><i class="mono">F—01</i><h3>Structures &amp; test</h3><p>Designing load-bearing hardware, then designing the test that proves it.</p></article>
+    <article class="focus__card tilt" data-cursor="hover"><i class="mono">F—02</i><h3>Aerodynamics</h3><p>Predicting glide and cruise performance from geometry and flow assumptions.</p></article>
+    <article class="focus__card tilt" data-cursor="hover"><i class="mono">F—03</i><h3>Propulsion</h3><p>Hybrid engine design, modelling and static fire testing under self-written safety procedures.</p></article>
+    <article class="focus__card tilt" data-cursor="hover"><i class="mono">F—04</i><h3>Orbital analysis</h3><p>Satellite orbit data, ground-station visibility and ECEF-to-geodetic conversion in MATLAB.</p></article>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stat"><b data-count="6">0</b><span class="mono">engineering projects</span></div>
+  <div class="stat"><b data-count="75" data-suffix=" N">0</b><span class="mono">peak hybrid thrust</span></div>
+  <div class="stat"><b data-count="4000" data-suffix=" ft" data-comma="1">0</b><span class="mono">certification flight</span></div>
+  <div class="stat"><b data-count="0.9" data-prefix="Mach " data-dec="1">0</b><span class="mono">max flight speed</span></div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="sec-head"><span class="mono">02</span><i></i><span class="mono">Projects</span></div>
+  <div class="projects__intro">
+    <h2 class="mega" id="projTitle"><span class="split">Selected</span> <span class="split outline">engineering</span> <span class="split">work</span></h2>
+    <p>Six projects spanning spacecraft structures and test engineering, aerodynamics, hybrid propulsion, flight modelling and orbital analysis.</p>
+  </div>
+  <div class="stack" id="stack"></div>
+</section>
+
+</main>
+
+<!-- CONTACT -->
+<footer class="contact" id="contact">
+  <div class="sec-head"><span class="mono">03</span><i></i><span class="mono">Contact</span></div>
+  <h2 class="contact__big"><span class="split">Get</span> <span class="split outline">in</span> <span class="split">touch</span></h2>
+  <p class="contact__p">Actively seeking aerospace engineering internship opportunities. Glad to walk through any of the projects above, share test data, or send over a resume.</p>
+  <a class="contact__mail magnetic" href="mailto:daniel.danilenko.eng@gmail.com" data-cursor="hover"><span>daniel.danilenko.eng@gmail.com</span><i>↗</i></a>
+  <ul class="contact__links">
+    <li><a href="https://www.linkedin.com/in/danieldanilenko/" target="_blank" rel="noreferrer" data-cursor="hover">LinkedIn</a></li>
+    <li><a href="assets/Resume3.pdf" target="_blank" rel="noreferrer" data-cursor="hover">Resume</a></li>
+  </ul>
+  <div class="contact__foot mono"><span>Daniel Danilenko</span><span>Aerospace Engineering Student</span><button id="toTop" data-cursor="hover">Back to launch pad ↑</button></div>
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox__close" id="lbClose" aria-label="Close">✕</button>
+  <button class="lightbox__nav lightbox__prev" id="lbPrev" aria-label="Previous">←</button>
+  <button class="lightbox__nav lightbox__next" id="lbNext" aria-label="Next">→</button>
+  <figure><img id="lbImg" alt=""><figcaption class="mono" id="lbCap"></figcaption></figure>
+</div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="projects.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
