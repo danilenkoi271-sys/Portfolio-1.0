@@ -171,8 +171,8 @@
     ScrollTrigger.batch(sel, { start: 'top 92%', once: true, onEnter: b => gsap.to(b, { opacity: 1, y: 0, duration: .8, stagger: .07, ease: 'power3.out', overwrite: true }) });
 
     // projects arrive in 3D: tilted back, then swing up to face you
-    $$('.proj__media').forEach(m => gsap.fromTo(m, { rotateX: 22, y: 90, opacity: 0, transformPerspective: 1400, transformOrigin: '50% 100%' },
-      { rotateX: 0, y: 0, opacity: 1, duration: 1.2, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: m.parentElement, start: 'top 82%', once: true } }));
+    $$('.proj__media').forEach(m => gsap.fromTo(m, { rotateX: 22, y: 90, opacity: 0, clipPath: 'inset(14% 14% 14% 14% round 18px)', transformPerspective: 1400, transformOrigin: '50% 100%' },
+      { rotateX: 0, y: 0, opacity: 1, clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 1.4, ease: 'power3.out', clearProps: 'transform,opacity,clipPath', scrollTrigger: { trigger: m.parentElement, start: 'top 82%', once: true } }));
   }
 
   /* ---------- loader: photo arch -> fly through -> hero ---------- */
@@ -199,11 +199,32 @@
     tiles.forEach((t, k) => { if (!shown.has(k) && v >= (k + 1) / TILES * 96) { shown.add(k); gsap.to(t, { scale: 1, duration: .45, ease: 'back.out(2)' }); } });
   } });
   tl.add(() => { tl.pause(); ready.then(() => tl.resume()); });
-  tl.to('.loader__count,.loader__logo', { opacity: 0, duration: .25 })
-    .to(arch, { scale: 18, duration: .95, ease: 'power3.in' }, '<')
-    .to('#loader', { opacity: 0, duration: .3, onComplete: () => { $('#loader').remove(); document.body.classList.remove('is-loading'); lenis.start(); } }, '-=.3')
-    .to(intro, { t: 0, duration: 1.5, ease: 'expo.out', onUpdate: place }, '<')
-    .to(['.hero__eyebrow', '.hero__h1', '.hero__tag', '.hero__sub', '.hero__btns', '.nav'], { opacity: 1, y: 0, stagger: .07, duration: .9, ease: 'power3.out', clearProps: 'transform' }, '<.15');
+  // morph: loader tiles travel to the exact spots of the real hero cards, then hand over
+  function morph() {
+    const keep = new Set(), targets = [];
+    const prev = intro.t; intro.t = 0; place();
+    const rects = wcards.map(c => c.getBoundingClientRect());
+    intro.t = prev; place();
+    wcards.forEach((c, i) => {
+      const k = Math.min(TILES - 1, Math.round((i + .5) * TILES / N - .5));
+      keep.add(k); targets.push([tiles[k], rects[i], c]);
+    });
+    const m = gsap.timeline();
+    m.to('.loader__count,.loader__logo', { opacity: 0, y: -20, duration: .35, ease: 'power2.in' })
+     .to('#loader', { backgroundColor: 'rgba(244,242,236,0)', duration: .5 }, '<')
+     .to(tiles.filter((_, k) => !keep.has(k)), { scale: 0, opacity: 0, duration: .5, ease: 'power3.in', stagger: .015 }, '<');
+    targets.forEach(([t, r, c], i) => {
+      t.querySelector('img').src = c.querySelector('img').src;
+      m.to(t, { x: r.left + r.width / 2 - innerWidth / 2, y: r.top + r.height / 2 - innerHeight * .62, rotation: 0,
+        scaleX: Math.max(.01, r.width / t.offsetWidth), scaleY: Math.max(.01, r.height / t.offsetHeight),
+        duration: 1.25, ease: 'expo.inOut' }, .12 + i * .05);
+    });
+    m.add(() => { intro.t = 0; place(); }, '>-.02')
+     .to('#loader', { opacity: 0, duration: .2, onComplete: () => { $('#loader').remove(); document.body.classList.remove('is-loading'); lenis.start(); } })
+     .to(['.hero__eyebrow', '.hero__h1', '.hero__tag', '.hero__sub', '.hero__btns', '.nav'], { opacity: 1, y: 0, stagger: .07, duration: .9, ease: 'power3.out', clearProps: 'transform' }, '-=1.1');
+    return m;
+  }
+  tl.add(morph());
 
   buildScroll();
   addEventListener('resize', () => { measure(); place(); pxResize(); });
