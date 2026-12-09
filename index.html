@@ -18,15 +18,15 @@
 <body>
 
 <div class="loader" id="loader" aria-hidden="true">
-  <div class="loader__logo">Daniel.</div>
   <div class="loader__arch" id="arch"></div>
   <div class="loader__count"><span id="loaderNum">000</span><sup>%</sup></div>
 </div>
 
 <header class="nav" id="nav">
+  <a href="#top" class="nav__logo" id="navLogo">Daniel Danilenko</a>
   <nav class="nav__links">
     <a href="#about">About</a>
-    <a href="#projects">Projects</a>
+    <a href="#work">Projects</a>
     <a href="#contact">Contact</a>
     <a href="assets/Resume3.pdf" target="_blank" rel="noreferrer">Résumé</a>
   </nav>
@@ -44,20 +44,19 @@
       <p class="hero__tag">Engineering the future of flight.</p>
       <p class="hero__sub">Junior seeking an aerospace engineering internship — hands-on work spanning spacecraft structures and load testing, aerodynamics, hybrid propulsion and orbital analysis.</p>
       <div class="hero__btns">
-        <a class="btn btn--solid" href="#projects">View projects</a>
+        <a class="btn btn--solid" href="#work">View projects</a>
         <a class="btn" href="#contact">Get in touch</a>
       </div>
     </div>
   </div>
 
-  <div class="hero__active" id="active"><span id="activeIdx"></span><b id="activeTitle"></b><span id="activeTag"></span></div>
+  <div class="hero__active" id="active"><span id="activeIdx"></span><b id="activeTitle"></b><span id="activeTag"></span><em>Click to view details</em></div>
 </section>
 
 <section class="about" id="about">
   <div class="about__grid">
     <div class="pixel" id="pixel">
-      <canvas id="pxCanvas"></canvas>
-      <img id="pxReal" src="assets/web/portrait.webp" alt="Daniel Danilenko" width="1000" height="750">
+      <img src="assets/web/portrait.webp" alt="Daniel Danilenko" width="1000" height="750">
     </div>
     <div class="about__text">
       <h2>About me</h2>
@@ -83,14 +82,6 @@
   </dl>
 </section>
 
-<section class="projects" id="projects">
-  <div class="projects__head">
-    <h2>Selected engineering work</h2>
-    <p>Six projects spanning spacecraft structures and test engineering, aerodynamics, hybrid propulsion, flight modelling and orbital analysis.</p>
-  </div>
-  <div id="list"></div>
-</section>
-
 </main>
 
 <footer class="contact" id="contact">
@@ -103,6 +94,25 @@
   </ul>
   <div class="contact__foot"><span>Daniel Danilenko</span><span>Aerospace Engineering Student</span></div>
 </footer>
+
+<div class="detail" id="detail" aria-hidden="true" data-lenis-prevent>
+  <div class="detail__bar"><span id="dCount"></span><button class="detail__x" id="dClose" aria-label="Close">✕</button></div>
+  <div class="detail__body">
+    <div class="detail__media">
+      <button class="detail__main" id="dMain" aria-label="Enlarge image"><img id="dImg" alt=""></button>
+      <p class="detail__cap" id="dCap"></p>
+      <div class="detail__thumbs" id="dThumbs"></div>
+    </div>
+    <div class="detail__text">
+      <h3 id="dTitle"></h3>
+      <p class="detail__sub" id="dSub"></p>
+      <p id="dSum"></p>
+      <dl class="detail__meta" id="dMeta"></dl>
+      <p class="detail__tags" id="dTags"></p>
+      <div class="detail__pager"><button id="dPrev">← Previous</button><button id="dNext">Next →</button></div>
+    </div>
+  </div>
+</div>
 
 <div class="lightbox" id="lightbox" aria-hidden="true">
   <button class="lightbox__close" id="lbClose" aria-label="Close">✕</button>
