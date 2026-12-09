@@ -9,9 +9,9 @@ window.PROJECTS = [
     metrics: [['Test load', '20 kg'], ['Safety factor', '2x'], ['Team', 'MAXWELL CubeSat']],
     stack: ['MGSE design', 'Static load test', 'Verification'],
     images: [
-      [A + 'mgse_load_test_stand.jpg', 'MGSE load test stand'],
-      [A + 'mgse_load_test_strap_configuration.jpg', 'Load test strap configuration'],
-      [A + 'cubesat_adapter_plate_cad.png', 'Adapter plate CAD']
+      [A + 'web/mgse_load_test_stand.webp', 'MGSE load test stand'],
+      [A + 'web/mgse_load_test_strap_configuration.webp', 'Load test strap configuration'],
+      [A + 'web/cubesat_adapter_plate_cad.webp', 'Adapter plate CAD']
     ]
   },
   {
@@ -21,12 +21,12 @@ window.PROJECTS = [
     metrics: [['Estimated weight', '4.56 N'], ['Wing planform, Sref', '0.0925 m²'], ['Wing loading, W/S', '32.34 N/m²'], ['Aspect ratio, AR', '14.88'], ['Taper ratio', '0.38'], ['LE sweep', '1.50°'], ['Wing airfoil', 'MH-45'], ['Fuselage length', '0.73 m'], ['Fineness ratio', '13.66'], ['Flight test range', '~141 m vs 150 m predicted']],
     stack: ['MATLAB', 'MH-45 airfoil', 'Performance modelling'],
     images: [
-      [A + 'glider_launch.jpg', 'Glider launch'],
-      [A + 'glider_top_view_cad.jpg', 'Top view CAD'],
-      [A + 'glider_side_view_cad.jpg', 'Side view CAD'],
-      [A + 'glider_lift_curve.png', 'Lift curve'],
-      [A + 'glider_drag_breakdown.png', 'Drag breakdown'],
-      [A + 'glider_lift_drag_comparison.png', 'Lift-to-drag comparison']
+      [A + 'web/glider_launch.webp', 'Glider launch'],
+      [A + 'web/glider_top_view_cad.webp', 'Top view CAD'],
+      [A + 'web/glider_side_view_cad.webp', 'Side view CAD'],
+      [A + 'web/glider_lift_curve.webp', 'Lift curve'],
+      [A + 'web/glider_drag_breakdown.webp', 'Drag breakdown'],
+      [A + 'web/glider_lift_drag_comparison.webp', 'Lift-to-drag comparison']
     ]
   },
   {
@@ -37,10 +37,10 @@ window.PROJECTS = [
     metrics: [['Peak thrust', '75 N'], ['Fuel', 'PLA'], ['Oxidiser', 'Nitrous oxide']],
     stack: ['Hybrid propulsion', 'Test safety procedures', 'Static fire'],
     images: [
-      [A + 'hybrid_engine_hot_fire.png', 'Hot fire'],
-      [A + 'hybrid_engine_thrust_results.png', 'Thrust results'],
-      [A + 'hybrid_engine_fuel_grain_design.png', 'Fuel grain design'],
-      [A + 'hybrid_engine_system_diagram.png', 'System diagram']
+      [A + 'web/hybrid_engine_hot_fire.webp', 'Hot fire'],
+      [A + 'web/hybrid_engine_thrust_results.webp', 'Thrust results'],
+      [A + 'web/hybrid_engine_fuel_grain_design.webp', 'Fuel grain design'],
+      [A + 'web/hybrid_engine_system_diagram.webp', 'System diagram']
     ]
   },
   {
@@ -50,9 +50,9 @@ window.PROJECTS = [
     metrics: [['Model accuracy', 'Within 15%'], ['Instruments', 'Barometer']],
     stack: ['Excel', 'Barometric altimetry', 'Model validation'],
     images: [
-      [A + 'estes_rocket_launch.png', 'Estes rocket launch'],
-      [A + 'arduino_altimeter_payload.png', 'Arduino altimeter payload'],
-      [A + 'flight_model_spreadsheet.png', 'Flight model spreadsheet']
+      [A + 'web/estes_rocket_launch.webp', 'Estes rocket launch'],
+      [A + 'web/arduino_altimeter_payload.webp', 'Arduino altimeter payload'],
+      [A + 'web/flight_model_spreadsheet.webp', 'Flight model spreadsheet']
     ]
   },
   {
@@ -62,8 +62,8 @@ window.PROJECTS = [
     metrics: [['Computed', 'Range & range rate'], ['Geometry', 'Station visibility'], ['Frames', 'ECEF → geodetic']],
     stack: ['MATLAB', 'Orbit analysis', 'Ground tracks'],
     images: [
-      [A + 'grace_fo_orbit_ground_tracks.png', 'GRACE-FO orbit ground tracks'],
-      [A + 'untitled.jpg', 'Range, range-rate and elevation over one orbit day']
+      [A + 'web/grace_fo_orbit_ground_tracks.webp', 'GRACE-FO orbit ground tracks'],
+      [A + 'web/untitled.webp', 'Range, range-rate and elevation over one orbit day']
     ]
   },
   {
@@ -73,8 +73,8 @@ window.PROJECTS = [
     metrics: [['Apogee', '4,000 ft'], ['Max speed', 'Mach 0.9'], ['Outcome', 'Recovered & certified']],
     stack: ['Vehicle build', 'Flight & recovery', 'L1 certification'],
     images: [
-      [A + 'level_1_rocket_launch.png', 'L1 rocket launch'],
-      [A + 'level_1_rocket_on_launch_pad.png', 'L1 rocket on the launch pad']
+      [A + 'web/level_1_rocket_launch.webp', 'L1 rocket launch'],
+      [A + 'web/level_1_rocket_on_launch_pad.webp', 'L1 rocket on the launch pad']
     ]
   }
 ];
